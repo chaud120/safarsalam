@@ -4,8 +4,12 @@ const app = require("./src/app");
 const os = require("os");
 const { Server } = require("socket.io");
 const jwt = require("jsonwebtoken");
+const initDB = require("./src/init-db");
 
 const PORT = process.env.PORT || 5000;
+
+// Initialize database tables on startup
+initDB();
 
 // 1. Création du serveur HTTP (Nécessaire pour Socket.io)
 const server = http.createServer(app);
