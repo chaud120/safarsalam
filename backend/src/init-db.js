@@ -140,10 +140,20 @@ CREATE TABLE IF NOT EXISTS evaluation (
 
 async function initDB() {
   try {
+    console.log("Initializing database...");
+    console.log("MySQL Config:", {
+      host: process.env.MYSQLHOST,
+      user: process.env.MYSQLUSER,
+      database: process.env.MYSQLDATABASE,
+      port: process.env.MYSQLPORT
+    });
+
     const sqlStatements = tables
       .split(';')
       .map(s => s.trim())
       .filter(s => s.length > 0);
+
+    console.log(`Found ${sqlStatements.length} SQL statements`);
 
     for (const statement of sqlStatements) {
       await pool.query(statement);
@@ -153,6 +163,7 @@ async function initDB() {
     console.log("✓ Database initialized successfully");
   } catch (error) {
     console.error("✗ Error initializing database:", error.message);
+    console.error("Full error:", error);
   }
 }
 

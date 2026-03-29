@@ -8,8 +8,8 @@ const initDB = require("./src/init-db");
 
 const PORT = process.env.PORT || 5000;
 
-// Initialize database tables on startup
-initDB();
+// Initialize database tables on startup (non-blocking)
+initDB().catch(err => console.error("DB Init error caught:", err));
 
 // 1. Création du serveur HTTP (Nécessaire pour Socket.io)
 const server = http.createServer(app);
